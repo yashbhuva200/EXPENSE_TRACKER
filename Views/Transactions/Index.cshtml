@@ -1,0 +1,88 @@
+@model EXPENSE_TRACKER.Models.ViewModels.TransactionIndexViewModel
+@{
+    ViewData["Title"] = "Transactions";
+}
+
+<h1>Transactions</h1>
+<form method="get" class="mb-3">
+    <div class="form-row">
+        <div class="form-group col-md-2">
+            <label>Name</label>
+            <input name="searchName" value="@Model.SearchName" class="form-control" />
+        </div>
+        <div class="form-group col-md-2">
+            <label>Category</label>
+            <select name="categoryId" asp-items="Model.CategoryOptions" class="form-control">
+                <option value="">All</option>
+            </select>
+        </div>
+        <div class="form-group col-md-2">
+            <label>From</label>
+            <input type="date" name="fromDate" value="@(Model.FromDate?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div class="form-group col-md-2">
+            <label>To</label>
+            <input type="date" name="toDate" value="@(Model.ToDate?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div class="form-group col-md-1">
+            <label>Month</label>
+            <select name="month" asp-items="Model.MonthOptions" class="form-control">
+                <option value="">All</option>
+            </select>
+        </div>
+        <div class="form-group col-md-1">
+            <label>Year</label>
+            <select name="year" asp-items="Model.YearOptions" class="form-control">
+                <option value="">All</option>
+            </select>
+        </div>
+        <div class="form-group col-md-2">
+            <label>Amount</label>
+            <div class="input-group">
+                <input name="minAmount" value="@Model.MinAmount" class="form-control" placeholder="Min" />
+                <input name="maxAmount" value="@Model.MaxAmount" class="form-control" placeholder="Max" />
+            </div>
+        </div>
+        <div class="form-group col-md-2">
+            <label>Sort</label>
+            <select name="sort" asp-items="Model.SortOptions" class="form-control"></select>
+        </div>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-primary">Apply</button>
+        <a class="btn btn-secondary" asp-action="Index">Reset</a>
+        <a class="btn btn-success" asp-action="Create">Add Transaction</a>
+        <a class="btn btn-outline-secondary" asp-controller="Categories" asp-action="Index">Categories</a>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Name</th>
+            <th class="text-right">Amount</th>
+            <th>Note</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Items)
+    {
+        <tr>
+            <td>@item.Date.ToString("yyyy-MM-dd")</td>
+            <td>@item.Category?.Name</td>
+            <td>@item.Name</td>
+            <td class="text-right">₹@item.Amount.ToString("0.00")</td>
+            <td>@item.Note</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+}</table>
+
+

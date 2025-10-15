@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\EXPENSE_TRACKER.props" />
+</Project>
